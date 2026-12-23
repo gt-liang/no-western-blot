@@ -1,0 +1,18 @@
+Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+
+Copyright (c) 2026 No Western Blot contributors
+
+Everything in this repository except the fonts is licensed under the Creative
+Commons Attribution-NonCommercial 4.0 International License. That covers the
+cards, word lists (cards.csv), PDFs, images, text, the layout (deck.typ) and
+the build script (build.py).
+
+You may share and change it with credit, but not for commercial use.
+
+To view a copy of this license, visit
+https://creativecommons.org/licenses/by-nc/4.0/
+
+The full legal text is at
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Fonts in fonts/ keep their own licenses, included in that folder.

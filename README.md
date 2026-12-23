@@ -1,0 +1,71 @@
+# No Western Blot
+
+A forbidden-word guessing game for people who work in a wet lab. Get your team to say **Western blot** without saying *protein*, *antibody*, *membrane*, *transfer* or *band*.
+
+54 cards, six categories, three difficulty levels. Free to print, change and share for non-commercial use. Happy holidays!
+
+![Two card sheets and the card back](preview.png)
+
+## Print it
+
+| File | What it is |
+| --- | --- |
+| [`print/no_western_blot_double_sided.pdf`](print/no_western_blot_double_sided.pdf) | Cards with a card back, 13 pages |
+| [`print/no_western_blot_single_sided.pdf`](print/no_western_blot_single_sided.pdf) | Cards only, blank backs, 7 pages |
+
+1. Print on US Letter cardstock, in colour, at **100% / actual size** (not "fit to page").
+2. For the double-sided file, choose double-sided. Either flip edge works, because the back is symmetric.
+3. Cut along the lines on the front. Each card is 2.5 x 3.5 in, the usual playing card size.
+
+The last page is the rules. It does not need cutting.
+
+## Play it
+
+You need 4 or more players, two teams and a phone timer.
+
+1. Shuffle the cards and place them face down.
+2. One player gives clues to their own team for 60 seconds.
+3. The clue-giver may not say any of the five words on the card, any part of the target word, or its abbreviation or full name. No gestures, spelling or translating.
+4. A correct guess is 1 point. A slip gives 1 point to the other team. You may pass twice per turn.
+
+The dots in the top corner show the difficulty. For a mixed group, start with the one-dot cards.
+
+## Make your own deck
+
+All the words are in [`cards.csv`](cards.csv). Open it in any spreadsheet app, change the words and save it as CSV (UTF-8).
+
+| Column | Meaning |
+| --- | --- |
+| `category` | Sets the colour and the sheet. New categories get a colour by themselves. |
+| `difficulty` | 1, 2 or 3 |
+| `word` | The word to guess |
+| `forbidden_1` to `forbidden_5` | The words the clue-giver may not say |
+| `line_break` | Optional. The word with a `\|` where a long word should wrap, such as `Immuno-\|precipitation` |
+
+Then rebuild the PDFs:
+
+```
+pip install typst
+python build.py
+```
+
+To print a short line at the foot of every card, use `python build.py --label "INTERNAL"`.
+
+If a word is too wide for a card, the build stops and names it. Give that word a `line_break`. Multiples of 9 cards per category fill every sheet.
+
+The design is in [`deck.typ`](deck.typ), written in [Typst](https://typst.app).
+
+## Make a version for your own lab
+
+[`PROMPT.md`](PROMPT.md) is a prompt to paste into your own AI assistant. It reads this repository, then what the assistant already knows about your lab, and writes a deck in your lab's own words.
+
+## Contribute
+
+New words, better forbidden words and decks for other fields are all welcome. Tell us which cards were too easy or impossible to clue.
+
+## License
+
+- Everything here, including the cards, word lists, PDFs, layout and build script: [CC BY-NC 4.0](LICENSE). You may share and change it with credit, but not for commercial use. For credit, "No Western Blot" and a link to https://github.com/gt-liang/no-western-blot is enough.
+- Fonts in `fonts/`: under their own licenses, included in that folder
+
+This is an independent game and is not affiliated with any commercial word game.

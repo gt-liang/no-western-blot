@@ -1,0 +1,55 @@
+﻿category,difficulty,word,forbidden_1,forbidden_2,forbidden_3,forbidden_4,forbidden_5,line_break
+DNA & RNA,1,PCR,Amplify,Taq,Primer,Thermocycler,Polymerase,
+DNA & RNA,1,Gel electrophoresis,Agarose,Band,Run,Current,Size,Gel electro-|phoresis
+DNA & RNA,2,Gel extraction,Cut,Band,Agarose,Column,Purify,Gel|extraction
+DNA & RNA,1,Miniprep,Plasmid,Bacteria,Column,Lysis,Culture,
+DNA & RNA,1,NanoDrop,Concentration,Microliter,260/280,Measure,Spectrophotometer,
+DNA & RNA,2,qPCR,Real-time,SYBR,Ct,Quantify,Expression,
+DNA & RNA,2,RNA extraction,TRIzol,Degrade,Chloroform,Isolate,Tissue,RNA|extraction
+DNA & RNA,2,Reverse transcription,cDNA,mRNA,Enzyme,Copy,Virus,Reverse|transcription
+DNA & RNA,1,DNA ladder,Marker,Size,Gel,Band,Kilobase,
+Cloning,2,Electroporation,Shock,Voltage,Cuvette,Pulse,Membrane,Electro-|poration
+Cloning,2,Heat shock,42 °C,Competent,Ice,Transformation,Bacteria,
+Cloning,2,Restriction enzyme,Cut,Site,EcoRI,Digest,Sequence,Restriction|enzyme
+Cloning,2,Ligation,T4,Insert,Vector,Join,Sticky ends,
+Cloning,3,Gibson Assembly,Overlap,Fragment,Seamless,Cloning,Exonuclease,Gibson|Assembly
+Cloning,1,Plasmid,Circular,DNA,Vector,Bacteria,Backbone,
+Cloning,2,Competent cells,Transform,Bacteria,−80 °C,Ice,DH5α,Competent|cells
+Cloning,1,Colony,Plate,Pick,Bacteria,Agar,Single,
+Cloning,1,CRISPR,Cas9,Guide,Cut,Edit,Knockout,
+Protein,1,Western blot,Protein,Antibody,Membrane,Transfer,Band,Western|blot
+Protein,2,SDS-PAGE,Protein,Gel,Size,Denature,Separate,
+Protein,2,BCA assay,Protein,Concentration,Purple,Standard curve,Plate,
+Protein,3,Ponceau S,Red,Stain,Membrane,Transfer,Protein,
+Protein,2,Coomassie,Blue,Stain,Gel,Protein,Destain,
+Protein,2,Blocking,Milk,BSA,Nonspecific,Antibody,Membrane,
+Protein,2,ELISA,Antibody,96-well,Sandwich,Detect,Color,
+Protein,3,Immunoprecipitation,Beads,Antibody,Pull down,Protein,Interaction,Immuno-|precipitation
+Protein,3,Protease inhibitor,Cocktail,Lysis,Degrade,Tablet,Prevent,Protease|inhibitor
+Cells & Imaging,2,Transfection,Lipofectamine,Cells,Plasmid,Deliver,DNA,
+Cells & Imaging,2,Passaging cells,Trypsin,Split,Confluent,Flask,Dish,Passaging|cells
+Cells & Imaging,3,Mycoplasma,Contamination,Test,Culture,Bacteria,Antibiotic,
+Cells & Imaging,2,Flow cytometry,FACS,Sort,Laser,Single cell,Gate,Flow|cytometry
+Cells & Imaging,2,Confocal microscope,Laser,Pinhole,Z-stack,Image,Fluorescence,Confocal|microscope
+Cells & Imaging,1,GFP,Green,Jellyfish,Fluorescent,Tag,Glow,
+Cells & Imaging,2,DAPI,Nucleus,Blue,Stain,DNA,Mounting,
+Cells & Imaging,2,Immunofluorescence,Antibody,Stain,Microscope,Secondary,Fix,Immuno-|fluorescence
+Cells & Imaging,3,Hemocytometer,Count,Cells,Grid,Trypan blue,Slide,Hemo-|cytometer
+Bench Gear,1,Pipette,Tip,Volume,Microliter,Liquid,Thumb,
+Bench Gear,1,Centrifuge,Spin,Pellet,Balance,Speed,Rotor,
+Bench Gear,1,Vortex,Mix,Shake,Spin,Tube,Touch,
+Bench Gear,1,Autoclave,Sterile,Steam,Pressure,Tape,121 °C,
+Bench Gear,1,Incubator,37 °C,CO₂,Warm,Cells,Grow,
+Bench Gear,1,Eppendorf tube,Microcentrifuge,1.5 mL,Cap,Plastic,Small,Eppendorf|tube
+Bench Gear,1,Ice bucket,Cold,Frozen,Foam,Bench,Samples,
+Bench Gear,1,Fume hood,Toxic,Chemical,Sash,Airflow,Smell,
+Bench Gear,1,−80 freezer,Cold,Store,Samples,Frost,Alarm,
+Mix & Measure,2,Master mix,Reagent,PCR,Combine,Aliquot,Extra,
+Mix & Measure,2,Loading dye,Blue,Gel,Well,Sample,Glycerol,
+Mix & Measure,3,Ethidium bromide,Gel,UV,Mutagen,Orange,Stain,Ethidium|bromide
+Mix & Measure,1,PBS,Salt,Wash,Buffer,pH,Rinse,
+Mix & Measure,1,Ethanol,Alcohol,70%,Spray,Precipitate,Drink,
+Mix & Measure,2,Sanger sequencing,Read,Bases,Primer,Chromatogram,Dideoxy,Sanger|sequencing
+Mix & Measure,3,RNA-seq,Transcriptome,Library,Reads,Expression,Illumina,
+Mix & Measure,2,Negative control,Compare,Blank,Water,Result,Contamination,Negative|control
+Mix & Measure,2,Serial dilution,Tenfold,Concentration,Tube,Repeat,Curve,Serial|dilution
