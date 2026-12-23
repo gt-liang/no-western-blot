@@ -71,14 +71,14 @@ pip install typst
 python build.py --label "INTERNAL"
 
 The label prints at the foot of every card. Drop it only if I tell you that the deck has nothing internal in it.
-The build deletes the old PDFs, lists format mistakes in cards.csv, then stops at the first word that is too wide. Fix the row and run it again until it says "wrote" twice. Do not change deck.typ to make a word fit.
+The build deletes the old PDFs, lists format mistakes in cards.csv, then stops at the first word that is too wide. Fix the row and run it again until it says "wrote" four times, twice for each design. Do not change the .typ files to make a word fit.
 Check the count it prints: 54 cards, 9 in each category.
 Then open the PDF, look at every page, and check that no text is cut off.
 If you cannot run code here, give me the finished cards.csv and these commands instead.
 
 STEP 6. SHOW ME
 Give me:
-1. print/no_western_blot_double_sided.pdf and cards.csv
+1. print/original_double_sided.pdf, print/blot_double_sided.pdf (the same cards in two designs) and cards.csv
 2. the 54 words in a short list by category
 3. the cards I should check before anyone else sees them: unpublished names (used and left out), words you were unsure about, and general words you used to fill gaps
 Treat the deck as internal. Do not share it, post it or add it to any repository. That is my decision.

@@ -1,4 +1,5 @@
-// No Western Blot. Card text comes from cards.csv; this file only sets the design.
+// No Western Blot, original design. Card text comes from cards.csv; this file only sets the design.
+// deck_blot.typ reuses the card list, the card back and the rules page from here.
 #set document(title: "No Western Blot")
 #set text(font: ("Inter", "DejaVu Sans"), fill: rgb("#1b1f26"), hyphenate: false)
 #let display = ("Inter Display", "DejaVu Sans")
@@ -134,10 +135,10 @@
 // ---- Card back: a 96-well plate whose filled wells draw a double helix ----
 // Looks the same upside down, and carries no category, so a face-down card gives nothing away.
 #let back-ground = rgb("#1c2233")
-#let card-back = box(width: W, height: H, clip: true, {
+#let card-back(palette) = box(width: W, height: H, clip: true, {
   let pitch = 17.4pt
   let r = 6.1pt
-  let cols = named-colours.values().map(c => c.lighten(28%))
+  let cols = palette.map(c => c.lighten(28%))
   for row in range(12) {
     let c = cols.at(calc.min(row, 11 - row))
     let s = 3.5 * calc.sin((row - 5.5) / 5.5 * calc.pi)
@@ -180,18 +181,18 @@
   if backs {
     page({
       place(dx: ox - bleed, dy: oy - bleed, rect(width: 3 * W + 2 * bleed, height: 3 * H + 2 * bleed, fill: back-ground))
-      for i in range(9) { place(dx: ox + calc.rem(i, 3) * W, dy: oy + calc.quo(i, 3) * H, card-back) }
+      for i in range(9) { place(dx: ox + calc.rem(i, 3) * W, dy: oy + calc.quo(i, 3) * H, card-back(named-colours.values())) }
     })
   }
 }
 
 // ---- Rules page ----
 #let ink = rgb("#1b1f26")
-#let d(n) = box(baseline: 0.5pt, dots(n, ink, size: 7pt, gap: 2.4pt, w: 1pt))
-#page(margin: (x: 1in, top: 0.75in, bottom: 0.6in), {
+#let level-dots(n) = box(baseline: 0.5pt, dots(n, ink, size: 7pt, gap: 2.4pt, w: 1pt))
+#let rules(palette, d: level-dots, word-place: "in the coloured band", list-place: "listed below it") = page(margin: (x: 1in, top: 0.75in, bottom: 0.6in), {
   set text(size: 11.5pt)
   set par(leading: 0.72em, spacing: 1.1em)
-  grid(columns: (1fr,) * named-colours.len(), column-gutter: 5pt, ..named-colours.values().map(c => rect(width: 100%, height: 9pt, radius: 4.5pt, fill: c)))
+  grid(columns: (1fr,) * palette.len(), column-gutter: 5pt, ..palette.map(c => rect(width: 100%, height: 9pt, radius: 4.5pt, fill: c)))
   v(6pt)
   text(font: display, size: 34pt, weight: "bold", tracking: -0.4pt)[How to play]
   if label != "" { v(-6pt); text(size: 10.5pt, weight: "semibold", label) }
@@ -200,14 +201,14 @@
   v(4pt)
   let steps = (
     [Cut out the cards, shuffle, and place them face down.],
-    [One player gives clues to their own team for *60 seconds*. The aim is to get the team to say the word in the coloured band.],
-    [The clue-giver may not say any of the five words listed below it, any part of the target word, or its abbreviation or full name. Other forms of a listed word (cut, cutting) count too. No gestures, no spelling, no translating.],
+    [One player gives clues to their own team for *60 seconds*. The aim is to get the team to say the word #word-place.],
+    [The clue-giver may not say any of the five words #list-place, any part of the target word, or its abbreviation or full name. Other forms of a listed word (cut, cutting) count too. No gestures, no spelling, no translating.],
     [One player from the other team watches the card and calls out slips.],
     [Each correct guess scores *1 point*. Each slip gives *1 point to the other team*, and that card is out. Passing is free, but only *twice* per turn.],
     [Teams alternate. After everyone has given clues once, the higher score wins.],
   )
   for (i, s) in steps.enumerate() {
-    let c = named-colours.values().at(i)
+    let c = palette.at(i)
     grid(columns: (24pt, 1fr), column-gutter: 12pt,
       circle(radius: 12pt, fill: c, align(center + horizon, text(fill: white, weight: "bold", size: 12pt, str(i + 1)))),
       std.pad(top: 5.5pt, s))
@@ -236,3 +237,4 @@
       [*+*], [write the word everyone used that should be forbidden])
   })
 })
+#rules(named-colours.values())
