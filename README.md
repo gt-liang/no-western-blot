@@ -71,7 +71,7 @@ New words, better forbidden words and decks for other fields are all welcome. Te
 
 ## License
 
-- Everything here, including the cards, word lists, PDFs, layout and build script: [CC BY-NC 4.0](LICENSE). You may share and change it with credit, but not for commercial use. For credit, "No Western Blot" and a link to https://github.com/gt-liang/no-western-blot is enough.
+- Everything here, including the cards, word lists, PDFs, layout and build script: [CC BY-NC 4.0](LICENSE). You may share and change it with credit, but not for commercial use. For credit, "No Western Blot by Guo-Teng Liang" and a link to https://github.com/gt-liang/no-western-blot is enough.
 - Fonts in `fonts/`: under their own licenses, included in that folder
 
 This is an independent game and is not affiliated with any commercial word game.
