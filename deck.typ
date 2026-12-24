@@ -20,6 +20,8 @@
 )
 #let spare-colours = (rgb("#0f6f7c"), rgb("#8a5a00"), rgb("#4b45b0"), rgb("#9c2f3f"), rgb("#3f6b1f"), rgb("#5c4633"))
 
+#let own-colour = rgb("#8a5a00")   // the blank sheet for a category of your own
+
 // cards.csv columns: category, difficulty (1 to 3), word, five forbidden words, line_break.
 // line_break is optional: the word with | where a long word should wrap.
 #let cards = csv(bytes(read("cards.csv").replace("\u{feff}", "")), row-type: dictionary).map(r => {
@@ -38,10 +40,17 @@
       spare += 1
     }
   }
+  out.insert("", own-colour)
   out
 }
+// Blank cards to write on: 9 for each category, then 9 with the category left open.
+#let blank = sys.inputs.at("blank", default: "no") == "yes"
+#let blank-card(k) = (cat: k, diff: 0, word: "", show-as: "", no: ("",) * 5)
 // Sheets of up to 9 cards, one category per sheet, numbered in the order they print.
-#let sheets = categories.map(k => cards.filter(c => c.cat == k).chunks(9)).join()
+#let sheets = if blank { (..categories, "").map(k => (blank-card(k),) * 9) } else {
+  categories.map(k => cards.filter(c => c.cat == k).chunks(9)).join()
+}
+#let write-box(w, h, r: 5pt) = rect(width: w, height: h, radius: r, fill: white)
 
 #let dots(n, c, size: 5.2pt, gap: 2.6pt, w: 0.9pt) = box(stack(dir: ltr, spacing: gap,
   ..range(3).map(i => circle(radius: size / 2, stroke: w + c, fill: if i < n { c } else { none }))))
@@ -99,12 +108,16 @@
   let col = colours.at(c.cat)
   let num = if n < 10 { "0" + str(n) } else { str(n) }
   box(width: W, height: H, clip: true, {
-    place(motif(c.cat))
+    if not blank { place(motif(c.cat)) }
     // top row: number, category, difficulty
-    let top-line = text(size: 7.5pt, weight: "semibold", fill: white, tracking: 0.5pt, num + h(5pt) + upper(c.cat))
+    let top-line = text(size: 7.5pt, weight: "semibold", fill: white, tracking: 0.5pt, if blank { upper(c.cat) } else { num + h(5pt) + upper(c.cat) })
     context assert(measure(top-line).width <= W - 2 * pad - 26pt, message: "too wide: category " + c.cat)
     place(dx: pad, dy: 12pt, top-line)
-    place(top + right, dx: -pad, dy: 12.2pt, dots(c.diff, white))
+    if blank {     // white dots, category strip and word box that take a pen
+      place(top + right, dx: -pad, dy: 10.5pt, dots(3, white, size: 8.5pt, gap: 3pt, w: 0pt))
+      if c.cat == "" { place(dx: pad, dy: 7pt, write-box(108pt, 16pt, r: 3pt)) }
+      place(dx: pad, dy: 30pt, write-box(W - 2 * pad, panel-top - 38pt, r: panel-r))
+    } else { place(top + right, dx: -pad, dy: 12.2pt, dots(c.diff, white)) }
     // target word, one size on all cards, centred between the top row and the panel
     let w = c.show-as
     let body = {
@@ -126,7 +139,7 @@
         let t = text(size: 13.5pt, weight: "medium", f)
         context assert(measure(t).width <= W - 2 * pad - 22pt, message: "too wide: forbidden word " + f + " on card " + c.word)
         place(dy: i * row, box(height: row, align(horizon, t)))
-        if i > 0 { place(dy: i * row, line(length: 100%, stroke: 0.5pt + col.lighten(65%))) }
+        if i > 0 { place(dy: i * row, line(length: 100%, stroke: 0.5pt + col.lighten(if blank { 45% } else { 65% }))) }
       }
     }))
   })
@@ -186,7 +199,7 @@
   }
 }
 
-// ---- Rules page ----
+// ---- Rules page (not in the blank sheets) ----
 #let ink = rgb("#1b1f26")
 #let level-dots(n) = box(baseline: 0.5pt, dots(n, ink, size: 7pt, gap: 2.4pt, w: 1pt))
 #let rules(palette, d: level-dots, word-place: "in the coloured band", list-place: "listed below it") = page(margin: (x: 1in, top: 0.75in, bottom: 0.6in), {
@@ -237,4 +250,4 @@
       [*+*], [write the word everyone used that should be forbidden])
   })
 })
-#rules(named-colours.values())
+#if not blank { rules(named-colours.values()) }

@@ -71,7 +71,7 @@ pip install typst
 python build.py --label "INTERNAL"
 
 The label prints at the foot of every card. Drop it only if I tell you that the deck has nothing internal in it.
-The build deletes the old PDFs, lists format mistakes in cards.csv, then stops at the first word that is too wide. Fix the row and run it again until it says "wrote" four times, twice for each design. Do not change the .typ files to make a word fit.
+The build deletes the old PDFs, lists format mistakes in cards.csv, then stops at the first word that is too wide. Fix the row and run it again until it says "wrote" eight times: for each design, the deck and a set of blank cards, single and double-sided. Do not change the .typ files to make a word fit.
 Check the count it prints: 54 cards, 9 in each category.
 Then open the PDF, look at every page, and check that no text is cut off.
 If you cannot run code here, give me the finished cards.csv and these commands instead.

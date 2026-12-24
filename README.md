@@ -18,12 +18,24 @@ The same cards come in two designs. **Original** has a coloured card with a whit
 | [`print/original_single_sided.pdf`](print/original_single_sided.pdf) | Original design, blank backs, 7 pages |
 | [`print/blot_double_sided.pdf`](print/blot_double_sided.pdf) | Blot design with a card back, 13 pages |
 | [`print/blot_single_sided.pdf`](print/blot_single_sided.pdf) | Blot design, blank backs, 7 pages |
+| [`print/original_blank_double_sided.pdf`](print/original_blank_double_sided.pdf) | Original design, empty cards to write on, with a card back, 14 pages |
+| [`print/original_blank_single_sided.pdf`](print/original_blank_single_sided.pdf) | Original design, empty cards to write on, 7 pages |
+| [`print/blot_blank_double_sided.pdf`](print/blot_blank_double_sided.pdf) | Blot design, empty cards to write on, with a card back, 14 pages |
+| [`print/blot_blank_single_sided.pdf`](print/blot_blank_single_sided.pdf) | Blot design, empty cards to write on, 7 pages |
 
 1. Print on US Letter cardstock, in colour, at **100% / actual size** (not "fit to page").
 2. For the double-sided file, choose double-sided. Either flip edge works, because the back is symmetric.
 3. Cut along the lines on the front. Each card is 2.5 x 3.5 in, the usual playing card size.
 
-The last page is the rules. It does not need cutting.
+In the 54-card files, the last page is the rules. It does not need cutting.
+
+### Write your own cards
+
+The blank files have empty cards in the same size, colours and backs, so they mix with the printed deck. Write the word in the top box and the five forbidden words below it, then fill in 1 to 3 marks for the difficulty.
+
+Each sheet has 9 cards of one category, in this order: DNA & RNA, Cloning, Protein, Cells & Imaging, Bench Gear, Mix & Measure. The last sheet is brown and has a space for a category of your own. Print only the sheets you need: page 7 is the brown sheet in the single-sided files, pages 13 and 14 in the double-sided ones.
+
+![Blank cards in both designs, for a fixed category and for a category of your own](preview_blank.png)
 
 ## Play it
 
@@ -48,7 +60,7 @@ All the words are in [`cards.csv`](cards.csv). Open it in any spreadsheet app, c
 | `forbidden_1` to `forbidden_5` | The words the clue-giver may not say |
 | `line_break` | Optional. The word with a `\|` where a long word should wrap, such as `Immuno-\|precipitation` |
 
-Then rebuild the PDFs. This makes both designs:
+Then rebuild the PDFs. This makes both designs, and the blank cards in your categories:
 
 ```
 pip install typst

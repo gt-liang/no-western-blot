@@ -1,4 +1,4 @@
-"""Check cards.csv, then build the print PDFs in both designs.
+"""Check cards.csv, then build the print PDFs in both designs, with blank cards to write on.
 
     pip install typst
     python build.py
@@ -64,7 +64,9 @@ label = parser.parse_args().label
 # Remove old PDFs first, so a failed build never leaves a stale deck behind.
 designs = {"original": "deck.typ", "blot": "deck_blot.typ"}
 sides = {"single_sided": "no", "double_sided": "yes"}
-pdfs = {here / "print" / f"{design}_{side}.pdf": (source, backs) for design, source in designs.items() for side, backs in sides.items()}
+kinds = {"": "no", "blank_": "yes"}  # the deck, and blank cards to write on
+pdfs = {here / "print" / f"{design}_{kind}{side}.pdf": (source, backs, blank)
+        for design, source in designs.items() for kind, blank in kinds.items() for side, backs in sides.items()}
 for pdf in pdfs:
     pdf.unlink(missing_ok=True)
 
@@ -79,10 +81,10 @@ print(sum(counts.values()), "cards:", ", ".join(f"{c} {n}" for c, n in counts.it
 import typst  # noqa: E402  (after the check, which needs no install)
 
 (here / "print").mkdir(exist_ok=True)
-for pdf, (source, backs) in pdfs.items():
+for pdf, (source, backs, blank) in pdfs.items():
     try:
         typst.compile(here / source, output=pdf, font_paths=[here / "fonts"],
-                      sys_inputs={"backs": backs, "label": label})
+                      sys_inputs={"backs": backs, "blank": blank, "label": label})
     except typst.TypstError as e:
         sys.exit(f"Not built. {e}")
     print("wrote", pdf.relative_to(here))

@@ -1,6 +1,6 @@
 // No Western Blot, blot design: the five forbidden words are bands on a blot.
 // The card list, card back and rules page come from deck.typ. The bands are pictures in blot/.
-#import "deck.typ": W, H, bleed, label, spare-colours, categories, sheets, card-back, back-ground, backs, rules, display
+#import "deck.typ": W, H, bleed, label, spare-colours, categories, sheets, card-back, back-ground, backs, rules, display, blank, write-box, own-colour
 #set document(title: "No Western Blot, blot design")
 #set text(font: ("Inter", "DejaVu Sans"), fill: rgb("#14161b"), hyphenate: false)
 
@@ -23,6 +23,7 @@
       spare += 1
     }
   }
+  out.insert("", own-colour)
   out
 }
 
@@ -62,7 +63,7 @@
     place(curve(stroke: st(4), curve.move(at((16.5, 6))), curve.line(at((16.5, 16))), curve.line(at((6, 35))),
       curve.line(at((34, 35))), curve.line(at((23.5, 16))), curve.line(at((23.5, 6)))))
     place(curve(fill: p, curve.move(at((12, 25))), curve.line(at((28, 25))), curve.line(at((33, 34))), curve.line(at((7, 34))), curve.close()))
-  } else {                               // any new category: its first letter
+  } else if cat != "" {                  // any new category: its first letter
     place(center + horizon, text(font: display, size: s * 0.95, weight: "bold", fill: p, upper(cat.first())))
   }
 })
@@ -93,7 +94,7 @@
     // coloured block: number, category, icon and target word
     place(dx: 12pt, dy: 4.5pt, box(height: 22pt, align(horizon, {
       set text(weight: "bold", fill: white, tracking: 0.4pt)
-      fit(130pt, 8.5pt, 7.4pt, "category " + c.cat, num + h(5pt) + upper(c.cat))
+      fit(130pt, 8.5pt, 7.4pt, "category " + c.cat, if blank { upper(c.cat) } else { num + h(5pt) + upper(c.cat) })
     })))
     place(top + right, dx: -8pt, dy: 4.5pt, circle(radius: 11pt, fill: white, inset: 0pt, align(center + horizon, icon(c.cat, 16pt, col))))
     place(dx: 11.5pt, dy: 28pt, box(height: 45.5pt, align(horizon, {
@@ -101,6 +102,10 @@
       set par(leading: 7.5pt)
       fit(W - 22pt, 26pt, 23.8pt, "word " + c.word, c.show-as.split("\n").join(linebreak()))
     })))
+    if blank {     // white boxes that take a pen
+      if c.cat == "" { place(dx: 11pt, dy: 7pt, write-box(120pt, 17pt, r: 3pt)) }
+      place(dx: 11pt, dy: 30pt, write-box(W - 22pt, 45pt))
+    }
     // size ladder
     for (y, h, t) in ((94, 3, 250), (111, 3, 130), (126, 3, 100), (146, 6.2, 70), (171, 3, 35), (191, 3, 25), (209, 3.8, 15)) {
       place(dx: 23.5pt, dy: y * 1pt, rect(width: 12pt, height: h * 1pt, radius: h * 0.5pt, fill: col))
@@ -108,7 +113,9 @@
     }
     // forbidden words
     let y = 91
-    for (k, f) in band-order(n).zip(c.no) {
+    if blank { for i in range(5) {     // faint bands, one height, to write on
+      place(dx: 33pt, dy: 80.5pt + i * 26.4pt, image("blot/band_blank.png", width: 145pt))
+    } } else { for (k, f) in band-order(n).zip(c.no) {
       let h = band-heights.at(k)
       place(dx: 33pt, dy: (y - 10) * 1pt, image("blot/band_" + str(k + 1) + ".png", width: 145pt))
       place(dx: 41pt, dy: y * 1pt + 0.6pt, box(width: 129pt, height: h * 1pt, align(center + horizon, {
@@ -116,9 +123,9 @@
         fit(123pt, 15.5pt, 12.1pt, "forbidden word " + f + " on card " + c.word, f)
       })))
       y += h + band-gap
-    }
+    } }
     // difficulty, drawn as a loading control
-    place(dx: 11pt, dy: 227pt, text(size: 6.4pt, weight: "bold", par(leading: 2pt)[LEVEL \ #c.diff of 3]))
+    place(dx: 11pt, dy: if blank { 231pt } else { 227pt }, text(size: 6.4pt, weight: "bold", par(leading: 2pt)[LEVEL #if not blank [\ #c.diff of 3]]))
     place(dx: 41pt, dy: 226pt, box(width: 129pt, height: 15.5pt, stroke: 0.8pt + ink, fill: rgb("#f6f6f3")))
     for i in range(3) {
       let on = i < c.diff
@@ -163,4 +170,4 @@
 // ---- Rules page ----
 #let level(n) = box(baseline: 0.5pt, stack(dir: ltr, spacing: 2.4pt, ..range(3).map(i =>
   rect(width: 8.5pt, height: 5.4pt, radius: 2.7pt, fill: if i < n { ink } else { none }, stroke: 0.9pt + ink))))
-#rules(named-colours.values(), d: level, word-place: "in the coloured block", list-place: "in the dark bands")
+#if not blank { rules(named-colours.values(), d: level, word-place: "in the coloured block", list-place: "in the dark bands") }
