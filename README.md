@@ -69,9 +69,13 @@ The original design is in [`deck.typ`](deck.typ) and the blot design in [`deck_b
 
 New words, better forbidden words and decks for other fields are all welcome. Tell us which cards were too easy or impossible to clue.
 
+## Credit
+
+Made by Guo-Teng Liang 梁郭騰, [We Connect · 連](https://we-cnct.com).
+
 ## License
 
-- Everything here, including the cards, word lists, PDFs, layout and build script: [CC BY-NC 4.0](LICENSE). You may share and change it with credit, but not for commercial use. For credit, "No Western Blot by Guo-Teng Liang" and a link to https://github.com/gt-liang/no-western-blot is enough.
+- Everything here, including the cards, word lists, PDFs, layout and build script: [CC BY-NC 4.0](LICENSE). You may share and change it with credit, but not for commercial use. For credit, "No Western Blot by Guo-Teng Liang 梁郭騰" and a link to https://github.com/gt-liang/no-western-blot is enough.
 - Fonts in `fonts/`: under their own licenses, included in that folder
 
 This is an independent game and is not affiliated with any commercial word game.
